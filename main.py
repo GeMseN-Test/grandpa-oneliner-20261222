@@ -6,8 +6,13 @@ LINE = (
 )
 
 
+def clean(text):
+    # One line only: collapse any stray whitespace before writing.
+    return " ".join(text.split())
+
+
 def main():
-    line = " ".join(LINE.split())
+    line = clean(LINE)
     assert 1 <= len(line) <= 200, len(line)
     assert "\n" not in line
     os.makedirs("/output", exist_ok=True)
